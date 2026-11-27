@@ -1,18 +1,33 @@
-## Getting Started
+# ServiceLogApp — Latihan Thread & Database (JDBC) Java
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Aplikasi desktop berbasis **Java Swing** untuk mencatat log servis perangkat menggunakan arsitektur **DAO (Data Access Object)**, **JDBC MySQL**, serta pemrosesan latar belakang dengan **Java Thread** dan `SwingUtilities.invokeLater` agar antarmuka pengguna (GUI) tetap responsif.
 
-## Folder Structure
+---
 
-The workspace contains two folders by default, where:
+## Fitur & Konsep yang Diterapkan
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+- **JDBC & MySQL Connector/J**: Koneksi ke database MySQL menggunakan `DriverManager`, `Connection`, `PreparedStatement`, dan `ResultSet`.
+- **Manajemen Transaksi Database**: Menggunakan `setAutoCommit(false)`, `commit()`, dan `rollback()` saat menyimpan log baru (mencegah duplikasi status `OPEN` untuk perangkat yang sama).
+- **Operasi CRUD**:
+  - **Create**: Menambah data log servis baru.
+  - **Read**: Menampilkan seluruh data log ke dalam `JTable`.
+  - **Update**: Memperbarui status dan estimasi biaya servis.
+  - **Delete**: Menghapus log berdasarkan baris yang dipilih.
+- **Multithreading pada Swing**:
+  - Event klik tombol menonaktifkan tombol aksi (`setEnabled(false)`) dan mengubah label status menjadi `"Saving…"` / `"Loading…"` / `"Deleting…"`.
+  - Eksekusi query database dijalankan di *worker thread* (`new Thread(...)`).
+  - Pembaruan komponen GUI dikembalikan ke *Event Dispatch Thread* (EDT) melalui `SwingUtilities.invokeLater(...)`.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+---
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Struktur Proyek
 
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+```text
+Threads/
+├── lib/
+│   └── mysql-connector-j-26.10.0.jar
+├── src/
+│   ├── ServiceLog.java
+│   ├── ServiceLogDAO.java
+│   └── ServiceLogFrame.java
+└── README.md
